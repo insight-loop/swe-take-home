@@ -1,0 +1,412 @@
+{
+  "C-48211": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "main contactor",
+      "location": "",
+      "failure_mode": "electrical_open",
+      "evidence": "Main contactor coil open."
+    },
+    "root_cause_parts": [
+      "CONTACTOR-M1"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "control panel power",
+        "finding": "no power at panel",
+        "evidence": "No power to panel."
+      }
+    ],
+    "symptom_summary_en": "Unit does not start at all; no lights on the control panel."
+  },
+  "C-48377": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "main contactor",
+      "location": "",
+      "failure_mode": "failed_unspecified",
+      "evidence": "Hauptschuetz defekt."
+    },
+    "root_cause_parts": [
+      "CONTACTOR-M1"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "control panel power",
+        "finding": "no power at panel",
+        "evidence": "Kein Strom am Bedienfeld."
+      }
+    ],
+    "symptom_summary_en": "Machine does not start; display shows nothing."
+  },
+  "C-48590": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "ground strap",
+      "location": "frame",
+      "failure_mode": "loose_or_corroded_connection",
+      "evidence": "Ground strap at frame was loose, heavy corrosion."
+    },
+    "root_cause_parts": [],
+    "repair_action": "tighten",
+    "observations": [
+      {
+        "check": "main contactor test",
+        "finding": "contactor OK",
+        "evidence": "Contactor tested OK."
+      }
+    ],
+    "symptom_summary_en": "Engine does not crank; control panel is dead."
+  },
+  "C-48604": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "rod seal",
+      "location": "boom cylinder",
+      "failure_mode": "leaking",
+      "evidence": "Rod seal weeping."
+    },
+    "root_cause_parts": [
+      "SEALKIT-BC-120"
+    ],
+    "repair_action": "replace",
+    "observations": [],
+    "symptom_summary_en": "Oil leak from the boom cylinder, about one drop per minute."
+  },
+  "C-48712": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "drain line",
+      "location": "condensate drain pan",
+      "failure_mode": "blocked",
+      "evidence": "drain line was blocked"
+    },
+    "root_cause_parts": [],
+    "repair_action": "clean",
+    "observations": [
+      {
+        "check": "leaking fluid type",
+        "finding": "condensate, not oil",
+        "evidence": "No oil leak found. Fluid was condensate from the chiller drain pan"
+      }
+    ],
+    "symptom_summary_en": "Puddle of what the customer believes is oil under the machine."
+  },
+  "C-48755": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "hydraulic cylinder",
+      "location": "boom",
+      "failure_mode": "mechanical_damage",
+      "evidence": "Verin raye, fuite continue sous charge."
+    },
+    "root_cause_parts": [
+      "CYL-BOOM-120"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "leak behaviour under load",
+        "finding": "continuous leak under load",
+        "evidence": "fuite continue sous charge"
+      },
+      {
+        "check": "cylinder rod surface",
+        "finding": "scored",
+        "evidence": "Verin raye"
+      }
+    ],
+    "symptom_summary_en": "Major hydraulic leak at the boom cylinder; puddle under the machine."
+  },
+  "C-48801": {
+    "outcome": "temporary_fix",
+    "root_cause": {
+      "part": "seal",
+      "location": "boom cylinder",
+      "failure_mode": "leaking",
+      "evidence": "temp fix w/ sealant, ordered seal kit"
+    },
+    "root_cause_parts": [],
+    "repair_action": "repair",
+    "observations": [],
+    "symptom_summary_en": "Hydraulic leak at the boom cylinder, about one drop per minute."
+  },
+  "C-48899": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "valve plate",
+      "location": "compressor head",
+      "failure_mode": "worn",
+      "evidence": "Valve plate worn, reed cracked."
+    },
+    "root_cause_parts": [
+      "VALVEPLATE-CX"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "discharge temperature at fault",
+        "finding": "118 C",
+        "evidence": "Discharge temp 118C at fault."
+      }
+    ],
+    "symptom_summary_en": "Overheats after 20 minutes of running; high pressure alarm E-207 on the panel; rattling noise from the compressor head."
+  },
+  "C-48934": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "intake screen",
+      "location": "cooling air inlet",
+      "failure_mode": "blocked",
+      "evidence": "intake screen packed with dust"
+    },
+    "root_cause_parts": [],
+    "repair_action": "clean",
+    "observations": [
+      {
+        "check": "cooling fan and airflow",
+        "finding": "fan running, airflow low",
+        "evidence": "Cooling fan running but airflow low"
+      }
+    ],
+    "symptom_summary_en": "Machine overheats under load; no error codes on the panel."
+  },
+  "C-49002": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "alternator",
+      "location": "",
+      "failure_mode": "no_output",
+      "evidence": "Alternator output 12.1V at 1500rpm, not charging."
+    },
+    "root_cause_parts": [
+      "ALT-450"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "alternator output voltage",
+        "finding": "12.1 V at 1500 rpm, not charging",
+        "evidence": "Alternator output 12.1V at 1500rpm, not charging."
+      },
+      {
+        "check": "battery test",
+        "finding": "battery serviceable",
+        "evidence": "Battery itself tested serviceable."
+      }
+    ],
+    "symptom_summary_en": "Battery repeatedly flat, third time this month."
+  },
+  "C-49040": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "battery",
+      "location": "",
+      "failure_mode": "worn",
+      "evidence": "Charged and load tested, battery failed test."
+    },
+    "root_cause_parts": [
+      "BATT-95AH"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "battery voltage",
+        "finding": "8.4 V, flat",
+        "evidence": "Battery flat, 8.4V."
+      },
+      {
+        "check": "battery load test",
+        "finding": "failed",
+        "evidence": "load tested, battery failed test"
+      },
+      {
+        "check": "charging system",
+        "finding": "OK",
+        "evidence": "charging system OK"
+      }
+    ],
+    "symptom_summary_en": "Unit dead on arrival at site; will not power up."
+  },
+  "C-49118": {
+    "outcome": "non_technical",
+    "root_cause": null,
+    "root_cause_parts": [],
+    "repair_action": "none",
+    "observations": [],
+    "symptom_summary_en": "Customer disputes the invoice for the last visit and asks for a callback."
+  },
+  "C-49203": {
+    "outcome": "replaced_without_diagnosis",
+    "root_cause": null,
+    "root_cause_parts": [],
+    "repair_action": "replace",
+    "observations": [],
+    "symptom_summary_en": "Rattling noise from the compressor head at high load."
+  },
+  "C-49266": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "valve plate",
+      "location": "compressor",
+      "failure_mode": "worn",
+      "evidence": "Piastra valvole usurata."
+    },
+    "root_cause_parts": [
+      "VALVEPLATE-CX"
+    ],
+    "repair_action": "replace",
+    "observations": [],
+    "symptom_summary_en": "Compressor overheats after about 20 minutes and makes a metallic noise; display shows E207."
+  },
+  "C-49301": {
+    "outcome": "no_fault_found",
+    "root_cause": null,
+    "root_cause_parts": [],
+    "repair_action": "none",
+    "observations": [
+      {
+        "check": "start attempt on arrival",
+        "finding": "started first attempt, ran 30 min without fault",
+        "evidence": "Unit started first attempt on arrival, ran 30 min without fault."
+      },
+      {
+        "check": "stored fault codes",
+        "finding": "none",
+        "evidence": "No codes stored."
+      }
+    ],
+    "symptom_summary_en": "Machine fails to start on most cold mornings."
+  },
+  "C-49355": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "schrader valve",
+      "location": "suction line",
+      "failure_mode": "leaking",
+      "evidence": "Leak traced to schrader valve on suction line."
+    },
+    "root_cause_parts": [
+      "SCHRADER-SUC"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "refrigerant charge",
+        "finding": "low",
+        "evidence": "Low refrigerant charge."
+      }
+    ],
+    "symptom_summary_en": "Chiller short cycling; compressor cuts out after 2-3 minutes; panel shows LP-01."
+  },
+  "C-49402": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "connecting rod bearing",
+      "location": "crankshaft",
+      "failure_mode": "worn",
+      "evidence": "cyl 1 conrod bearing worn."
+    },
+    "root_cause_parts": [
+      "BEARING-CR-CX"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "crank end play",
+        "finding": "play at crank end, cylinder 1",
+        "evidence": "Play at crank end"
+      }
+    ],
+    "symptom_summary_en": "Loud knocking from cylinder 1 when running under load."
+  },
+  "C-49437": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "reed valve",
+      "location": "cylinder head",
+      "failure_mode": "mechanical_damage",
+      "evidence": "Broken reed valve fragment sitting in cyl 2"
+    },
+    "root_cause_parts": [
+      "REED-CX"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "cylinder inspection",
+        "finding": "valve fragment in cylinder, piston crown lightly scored",
+        "evidence": "Broken reed valve fragment sitting in cyl 2, piston crown lightly scored."
+      }
+    ],
+    "symptom_summary_en": "Knocking noise from cylinder 2; display briefly showed error 207, then cleared."
+  },
+  "C-49480": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "connecting rod bearing",
+      "location": "",
+      "failure_mode": "worn",
+      "evidence": "Pleuellager Zylinder 1 verschlissen"
+    },
+    "root_cause_parts": [
+      "BEARING-CR-CX"
+    ],
+    "repair_action": "replace",
+    "observations": [
+      {
+        "check": "bearing play",
+        "finding": "play can be felt",
+        "evidence": "Spiel fuehlbar"
+      }
+    ],
+    "symptom_summary_en": "Knocking noise in a cylinder, louder under load."
+  },
+  "C-49511": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "mechanical seal",
+      "location": "condenser water pump",
+      "failure_mode": "leaking",
+      "evidence": "Condenser pump mechanical seal failed."
+    },
+    "root_cause_parts": [
+      "SEAL-PMP-CH"
+    ],
+    "repair_action": "replace",
+    "observations": [],
+    "symptom_summary_en": "Water spraying from the hot side of the unit, apparently under pressure."
+  },
+  "C-49544": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "compression fitting",
+      "location": "chilled water return line",
+      "failure_mode": "leaking",
+      "evidence": "Corroded compression fitting on chilled water return line."
+    },
+    "root_cause_parts": [
+      "FITTING-22MM"
+    ],
+    "repair_action": "replace",
+    "observations": [],
+    "symptom_summary_en": "Slow water drip on the cold water side of the machine."
+  },
+  "C-49590": {
+    "outcome": "fixed",
+    "root_cause": {
+      "part": "seal",
+      "location": "condenser water pump",
+      "failure_mode": "leaking",
+      "evidence": "Traced to condenser pump seal, weeping under pressure."
+    },
+    "root_cause_parts": [
+      "SEAL-PMP-CH"
+    ],
+    "repair_action": "replace",
+    "observations": [],
+    "symptom_summary_en": "Water leaking from the machine."
+  }
+}

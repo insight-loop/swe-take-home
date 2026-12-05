@@ -1,0 +1,27 @@
+{
+  "_note": "Illustrative gold labels for the 22 sample cases, written for this submission to exercise the evaluation harness. Cause names are free text: only 'same cause / different cause' between cases is scored. The real gold set is ~600 cases labelled independently by two senior technicians (docs/04-evaluation.md). C-49437 (reed valve) is labelled apart from the valve-plate cases because it needs a different part; a labeller who thinks in symptoms would merge them, which is exactly the disagreement the double-labelled subset is there to measure.",
+  "labels": {
+    "C-48211": {"outcome": "fixed", "cause": "main contactor"},
+    "C-48377": {"outcome": "fixed", "cause": "main contactor"},
+    "C-48590": {"outcome": "fixed", "cause": "loose frame ground"},
+    "C-48604": {"outcome": "fixed", "cause": "boom cylinder rod seal"},
+    "C-48712": {"outcome": "fixed", "cause": "blocked condensate drain"},
+    "C-48755": {"outcome": "fixed", "cause": "scored boom cylinder"},
+    "C-48801": {"outcome": "temporary_fix", "cause": "boom cylinder rod seal"},
+    "C-48899": {"outcome": "fixed", "cause": "valve plate"},
+    "C-48934": {"outcome": "fixed", "cause": "blocked cooling intake"},
+    "C-49002": {"outcome": "fixed", "cause": "alternator"},
+    "C-49040": {"outcome": "fixed", "cause": "battery"},
+    "C-49118": {"outcome": "non_technical", "cause": null},
+    "C-49203": {"outcome": "replaced_without_diagnosis", "cause": null},
+    "C-49266": {"outcome": "fixed", "cause": "valve plate"},
+    "C-49301": {"outcome": "no_fault_found", "cause": null},
+    "C-49355": {"outcome": "fixed", "cause": "leaking schrader valve"},
+    "C-49402": {"outcome": "fixed", "cause": "connecting rod bearing"},
+    "C-49437": {"outcome": "fixed", "cause": "reed valve"},
+    "C-49480": {"outcome": "fixed", "cause": "connecting rod bearing"},
+    "C-49511": {"outcome": "fixed", "cause": "condenser pump seal"},
+    "C-49544": {"outcome": "fixed", "cause": "chilled water fitting"},
+    "C-49590": {"outcome": "fixed", "cause": "condenser pump seal"}
+  }
+}

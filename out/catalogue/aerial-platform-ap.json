@@ -1,0 +1,86 @@
+{
+  "family": "Aerial Platform AP",
+  "built_at": "2026-12-05T14:25:42.297799+05:00",
+  "extractor_version": "recorded|2026-12-05.1",
+  "embedder": "char-ngram-3-5+words/4096",
+  "merge_threshold": 0.45,
+  "n_cases": 3,
+  "causes": [
+    {
+      "cause_id": "aerial-platform-ap/rod-seal-boom-cylinder",
+      "family": "Aerial Platform AP",
+      "name": "rod seal (boom cylinder)",
+      "aliases": [
+        {
+          "part": "rod seal",
+          "location": "boom cylinder"
+        },
+        {
+          "part": "seal",
+          "location": "boom cylinder"
+        }
+      ],
+      "part_classes": [
+        "SEALKIT-BC"
+      ],
+      "support": 1.5,
+      "n_cases": 2,
+      "support_by_type": {
+        "AP-120": 1.5
+      },
+      "parts": {
+        "SEALKIT-BC-120": 1
+      },
+      "failure_modes": {
+        "leaking": 2
+      },
+      "repair_actions": {
+        "replace": 1,
+        "repair": 1
+      },
+      "case_ids": [
+        "C-48604",
+        "C-48801"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "aerial-platform-ap/hydraulic-cylinder-boom",
+      "family": "Aerial Platform AP",
+      "name": "hydraulic cylinder (boom)",
+      "aliases": [
+        {
+          "part": "hydraulic cylinder",
+          "location": "boom"
+        }
+      ],
+      "part_classes": [
+        "CYL-BOOM"
+      ],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "AP-120": 1.0
+      },
+      "parts": {
+        "CYL-BOOM-120": 1
+      },
+      "failure_modes": {
+        "mechanical_damage": 1
+      },
+      "repair_actions": {
+        "replace": 1
+      },
+      "case_ids": [
+        "C-48755"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "outcome_counts": {
+    "fixed": 2,
+    "temporary_fix": 1
+  },
+  "excluded": [],
+  "review": []
+}

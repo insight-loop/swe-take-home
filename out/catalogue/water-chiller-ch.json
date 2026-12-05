@@ -1,0 +1,145 @@
+{
+  "family": "Water Chiller CH",
+  "built_at": "2026-12-05T14:25:42.304237+05:00",
+  "extractor_version": "recorded|2026-12-05.1",
+  "embedder": "char-ngram-3-5+words/4096",
+  "merge_threshold": 0.45,
+  "n_cases": 5,
+  "causes": [
+    {
+      "cause_id": "water-chiller-ch/seal-condenser-water-pump",
+      "family": "Water Chiller CH",
+      "name": "seal (condenser water pump)",
+      "aliases": [
+        {
+          "part": "mechanical seal",
+          "location": "condenser water pump"
+        },
+        {
+          "part": "seal",
+          "location": "condenser water pump"
+        }
+      ],
+      "part_classes": [
+        "SEAL-PMP"
+      ],
+      "support": 2.0,
+      "n_cases": 2,
+      "support_by_type": {
+        "CH-350": 1.0,
+        "CH-200": 1.0
+      },
+      "parts": {
+        "SEAL-PMP-CH": 2
+      },
+      "failure_modes": {
+        "leaking": 2
+      },
+      "repair_actions": {
+        "replace": 2
+      },
+      "case_ids": [
+        "C-49511",
+        "C-49590"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "water-chiller-ch/compression-fitting-chilled-water-return-line",
+      "family": "Water Chiller CH",
+      "name": "compression fitting (chilled water return line)",
+      "aliases": [
+        {
+          "part": "compression fitting",
+          "location": "chilled water return line"
+        }
+      ],
+      "part_classes": [
+        "FITTING-22MM"
+      ],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CH-200": 1.0
+      },
+      "parts": {
+        "FITTING-22MM": 1
+      },
+      "failure_modes": {
+        "leaking": 1
+      },
+      "repair_actions": {
+        "replace": 1
+      },
+      "case_ids": [
+        "C-49544"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "water-chiller-ch/drain-line-condensate-drain-pan",
+      "family": "Water Chiller CH",
+      "name": "drain line (condensate drain pan)",
+      "aliases": [
+        {
+          "part": "drain line",
+          "location": "condensate drain pan"
+        }
+      ],
+      "part_classes": [],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CH-200": 1.0
+      },
+      "parts": {},
+      "failure_modes": {
+        "blocked": 1
+      },
+      "repair_actions": {
+        "clean": 1
+      },
+      "case_ids": [
+        "C-48712"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "water-chiller-ch/schrader-valve-suction-line",
+      "family": "Water Chiller CH",
+      "name": "schrader valve (suction line)",
+      "aliases": [
+        {
+          "part": "schrader valve",
+          "location": "suction line"
+        }
+      ],
+      "part_classes": [
+        "SCHRADER-SUC"
+      ],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CH-200": 1.0
+      },
+      "parts": {
+        "SCHRADER-SUC": 1
+      },
+      "failure_modes": {
+        "leaking": 1
+      },
+      "repair_actions": {
+        "replace": 1
+      },
+      "case_ids": [
+        "C-49355"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "outcome_counts": {
+    "fixed": 5
+  },
+  "excluded": [],
+  "review": []
+}
