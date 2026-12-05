@@ -1,102 +1,52 @@
-# Diagnostic Assist Take-Home
+# Diagnostic Assist: take-home submission
 
-The take-home assignment for the Software Engineer role on InsightLoop at Coresystems.
+A panel for dispatchers and technicians. It ranks the likely root causes of a fault, with honest probabilities. It asks the question or suggests the check that would most change that ranking. It closes with the technician confirming the actual cause in one tap, which produces the labelled data this corpus has never had.
 
-**Timebox: 3 hours max.** Followed by a 40-minute conversation where we go through your submission together.
+The design rule is **LLMs read, counts decide**:
 
-We are not looking for a finished system — three hours is nowhere near enough for that, and we know it. We are looking at how you reason about a problem that has no single right answer.
+- **Offline**, an LLM reads each closed case and records what was actually wrong, and deterministic checks decide whether to believe it.
+- **Online**, probabilities come from counting what similar symptoms turned out to be, never from a model's opinion.
 
-- Job ad: https://join.com/companies/coresystems/16992346-software-engineer-pirate-and-architect
-- Send your submission together with your CV to **insightloop-engineering@coresystems.ch**
+**The component I built** is the root-cause catalogue: turning 100k unlabelled, multilingual cases into a stable set of causes per equipment family. Every probability, question and metric in the system is counted in those units. If they are wrong, the system is confidently wrong, and its own metrics will not notice.
 
-## Context
+## Reading order
 
-We serve field-service organisations. When a machine breaks, someone opens a service case containing a free-text description of the problem. A dispatcher then decides what to tell the technician, which parts to load on the van, and how urgent the visit is. Later the technician arrives on site and works out what is actually wrong.
+| Deliverable | File |
+| --- | --- |
+| 1. What the product is, plus a walkthrough of C-48590 | [docs/01-product.md](docs/01-product.md) |
+| 2. Design note | [docs/02-design-note.md](docs/02-design-note.md) |
+| 3. The component: why this part, what is built, what is stubbed | [docs/03-component.md](docs/03-component.md) and [src/diagnostic_assist/](src/diagnostic_assist/) |
+| 4. How I would know it works | [docs/04-evaluation.md](docs/04-evaluation.md) |
+| 5. What I cut | [docs/05-what-i-cut.md](docs/05-what-i-cut.md) |
+| AI usage | [docs/06-ai-usage.md](docs/06-ai-usage.md) |
 
-Both of them are doing the same thing today: reading vague free text and filling the gaps from experience. We want to build a system that helps with three things:
+The original brief is in [ASSIGNMENT.md](ASSIGNMENT.md).
 
-1. Understanding what is actually wrong with the machine.
-2. Knowing what else is worth asking or checking before committing to a diagnosis.
-3. Seeing the most probable causes — and how probable each one is — so the right technician arrives with the right parts.
+## Running it
 
-For the business, success means more problems fixed on the first visit. How you build the system is entirely up to you.
+Python 3.10+, with numpy and pydantic. There are no network calls: the LLM and embedding calls are written against Bedrock but replaced here by recorded responses and a local stand-in embedder.
 
-## What data you have
+```bash
+pip install -e '.[dev]'          # or: export PYTHONPATH=src
+pytest                           # 57 tests, < 1 s
+diagnostic-assist build          # catalogues -> out/catalogue/*.json, review report -> out/review.md
+diagnostic-assist evaluate       # B-cubed against data/gold_causes.json   (--sweep: threshold x part weight)
+diagnostic-assist replay         # nightly assignment + weekly rebuild with stable cause IDs
+```
 
-A corpus of closed historical cases:
+`out/` holds the output of `build` on the sample, so it can be read without running anything.
 
-- ~100,000 closed cases, growing by roughly 500 per day.
-- Fields per case: `case_id`, `equipment_family`, `equipment_type`, `created_at`, `language`, `customer_description`, `technician_notes`, `parts_replaced`, `resolution_text`.
-- An `equipment_family` groups several similar `equipment_type`s.
-- `customer_description` is written by the customer or a call-centre agent. `technician_notes` are written on a phone, on site, in a hurry.
-- Text is multilingual — mostly DE, EN, FR, IT, sometimes mixed within one case.
-- `resolution_text` is present in about 85% of cases. There is no symptom taxonomy and no root-cause field — nobody has ever labelled this data.
-- Case volume is very unevenly spread across equipment types: a handful of types account for most of the corpus, while many have only a few dozen cases.
+## Layout
 
-## Constraints
-
-- Whoever uses this is not sitting comfortably — on the phone with a customer, or standing in front of a broken machine. The first useful output should appear within 3 seconds (p95); deeper results may take somewhat longer.
-- Assume any technology you consider appropriate is available. Running costs should stay reasonable for a system of this size.
-
-## Sample data
-
-[`sample_cases.json`](sample_cases.json) contains 22 cases pulled from the corpus. It is not statistically representative, but nothing in it is unusual for this data.
-
-## What to deliver
-
-### 1. What the product actually is
-
-Before any technical design, describe the thing you are building as the person using it would experience it.
-
-Roughly, we expect something along these lines: someone describes the problem they are looking at, in their own words; in one step or several, the system works with them on that description; and at the end they are looking at a list of possible root causes with a probability against each one. Tell us how that actually plays out: who the user is, what the interface shows and what they do at each step, and what brings the whole thing to an end.
-
-Then take one case from the sample data and walk us through it exactly as it would happen.
-
-Plain prose or a rough sketch is fine — we are not asking for visual design. We are asking you to decide what the product is, because everything in your technical design follows from it.
-
-### 2. A design note (2–3 pages)
-
-The pipeline you would build: its stages, the key technical decisions, and what each decision costs you.
-
-We want detail about how you handle the data, and specifically:
-
-- **The algorithms.** Name the established ones you would use, or describe any you have devised yourself, and say why you chose them over the obvious alternatives.
-- **The data structures.** What you store, what a single record actually looks like, and how a new case gets matched against 100,000 old ones.
-- **The processing.** How you would load the 100,000 existing cases, and how you would keep up with the ~500 arriving each day.
-- **The failure modes.** Wherever a step could break or quietly produce nonsense, say how you would find out.
-- **The stack.** What you would build this on. We run on AWS, so name the services, storage and libraries you would use for the backend, and what you would build the frontend with. Say why, and where your choice would start to hurt.
-
-Be specific enough that we can agree or disagree with you in the follow-up.
-
-### 3. One component, implemented
-
-Pick the single part of your design you consider riskiest — most likely to be the thing that makes the whole system not work — and build it against the sample data. Say in one paragraph why you picked that part.
-
-Write it in Python, structured the way you would structure it in a production codebase.
-
-You do not need to make it work end to end. Three hours is not enough for that, and we are not looking for it. Lay out the steps the component goes through, implement the ones that carry the interesting decisions, and mock or stub the rest — with a short note at each stub saying what the real implementation would do and how. We are reading the structure of your solution and the quality of the parts you chose to write, not the completeness of the whole.
-
-### 4. How you would know it works
-
-Short section, describing the approach you would take. What you would measure, how you would get something to measure against, and what result would make you stop and rethink the approach.
-
-### 5. What you cut
-
-A list of the things you decided not to do, or not to go deep on, and why. This section counts.
-
-## Rules
-
-You can use AI tools. We do, all day. Two things we ask in return:
-
-- Note briefly where you used AI and where you overrode it — a place where the model suggested something and you decided differently, and why.
-- Be ready to defend what you send us — every number, threshold and design choice — in the follow-up.
-
-We respect your time. Three hours, then stop and send what you have. We are entirely happy to receive an incomplete solution — we would rather see a half-built idea you understand completely than a finished one you cannot explain. For whatever you did not get to, just tell us what you would implement next and how you would go about it.
-
-## How we will read it
-
-We are not checking whether you arrived at a particular architecture — several very different designs are good answers here. We are reading for whether you found the hard parts of this problem, made a decision about them, and were honest about what your decision costs.
-
-## How to submit
-
-Send the design note, your code, and anything else you produced to **insightloop-engineering@coresystems.ch** — a zip or a link to a repository both work. Attach your CV to the same email.
+```text
+src/diagnostic_assist/
+  domain.py, text.py, parts.py      case record, text folding, part class and role
+  extraction/                       schema, prompt, Bedrock / batch / recorded extractors, validation
+  catalogue/                        distance, constrained clustering, build, assign, versioning
+  evaluation.py, report.py, cli.py
+  pipeline.py                       where the component sits, and how it runs offline
+  stubs.py                          the rest of the system: signatures and notes, not built
+data/recorded_extractions.json      stand-in for recorded LLM responses on the 22 sample cases
+data/gold_causes.json               illustrative gold labels for the evaluation harness
+tests/
+```

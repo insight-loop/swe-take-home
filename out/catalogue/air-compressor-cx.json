@@ -1,0 +1,300 @@
+{
+  "family": "Air Compressor CX",
+  "built_at": "2026-12-05T14:25:42.301031+05:00",
+  "extractor_version": "recorded|2026-12-05.1",
+  "embedder": "char-ngram-3-5+words/4096",
+  "merge_threshold": 0.45,
+  "n_cases": 14,
+  "causes": [
+    {
+      "cause_id": "air-compressor-cx/connecting-rod-bearing",
+      "family": "Air Compressor CX",
+      "name": "connecting rod bearing",
+      "aliases": [
+        {
+          "part": "connecting rod bearing",
+          "location": ""
+        },
+        {
+          "part": "connecting rod bearing",
+          "location": "crankshaft"
+        }
+      ],
+      "part_classes": [
+        "BEARING-CR"
+      ],
+      "support": 2.0,
+      "n_cases": 2,
+      "support_by_type": {
+        "CX-450": 2.0
+      },
+      "parts": {
+        "BEARING-CR-CX": 2
+      },
+      "failure_modes": {
+        "worn": 2
+      },
+      "repair_actions": {
+        "replace": 2
+      },
+      "case_ids": [
+        "C-49402",
+        "C-49480"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/main-contactor",
+      "family": "Air Compressor CX",
+      "name": "main contactor",
+      "aliases": [
+        {
+          "part": "main contactor",
+          "location": ""
+        }
+      ],
+      "part_classes": [
+        "CONTACTOR-M1"
+      ],
+      "support": 2.0,
+      "n_cases": 2,
+      "support_by_type": {
+        "CX-450": 2.0
+      },
+      "parts": {
+        "CONTACTOR-M1": 2
+      },
+      "failure_modes": {
+        "electrical_open": 1,
+        "failed_unspecified": 1
+      },
+      "repair_actions": {
+        "replace": 2
+      },
+      "case_ids": [
+        "C-48211",
+        "C-48377"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/valve-plate-compressor",
+      "family": "Air Compressor CX",
+      "name": "valve plate (compressor)",
+      "aliases": [
+        {
+          "part": "valve plate",
+          "location": "compressor head"
+        },
+        {
+          "part": "valve plate",
+          "location": "compressor"
+        }
+      ],
+      "part_classes": [
+        "VALVEPLATE"
+      ],
+      "support": 2.0,
+      "n_cases": 2,
+      "support_by_type": {
+        "CX-450": 2.0
+      },
+      "parts": {
+        "VALVEPLATE-CX": 2
+      },
+      "failure_modes": {
+        "worn": 2
+      },
+      "repair_actions": {
+        "replace": 2
+      },
+      "case_ids": [
+        "C-48899",
+        "C-49266"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/alternator",
+      "family": "Air Compressor CX",
+      "name": "alternator",
+      "aliases": [
+        {
+          "part": "alternator",
+          "location": ""
+        }
+      ],
+      "part_classes": [
+        "ALT"
+      ],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CX-450": 1.0
+      },
+      "parts": {
+        "ALT-450": 1
+      },
+      "failure_modes": {
+        "no_output": 1
+      },
+      "repair_actions": {
+        "replace": 1
+      },
+      "case_ids": [
+        "C-49002"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/battery",
+      "family": "Air Compressor CX",
+      "name": "battery",
+      "aliases": [
+        {
+          "part": "battery",
+          "location": ""
+        }
+      ],
+      "part_classes": [
+        "BATT-95AH"
+      ],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CX-450": 1.0
+      },
+      "parts": {
+        "BATT-95AH": 1
+      },
+      "failure_modes": {
+        "worn": 1
+      },
+      "repair_actions": {
+        "replace": 1
+      },
+      "case_ids": [
+        "C-49040"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/ground-strap-frame",
+      "family": "Air Compressor CX",
+      "name": "ground strap (frame)",
+      "aliases": [
+        {
+          "part": "ground strap",
+          "location": "frame"
+        }
+      ],
+      "part_classes": [],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CX-450": 1.0
+      },
+      "parts": {},
+      "failure_modes": {
+        "loose_or_corroded_connection": 1
+      },
+      "repair_actions": {
+        "tighten": 1
+      },
+      "case_ids": [
+        "C-48590"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/intake-screen-cooling-air-inlet",
+      "family": "Air Compressor CX",
+      "name": "intake screen (cooling air inlet)",
+      "aliases": [
+        {
+          "part": "intake screen",
+          "location": "cooling air inlet"
+        }
+      ],
+      "part_classes": [],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CX-450": 1.0
+      },
+      "parts": {},
+      "failure_modes": {
+        "blocked": 1
+      },
+      "repair_actions": {
+        "clean": 1
+      },
+      "case_ids": [
+        "C-48934"
+      ],
+      "status": "proposed"
+    },
+    {
+      "cause_id": "air-compressor-cx/reed-valve-cylinder-head",
+      "family": "Air Compressor CX",
+      "name": "reed valve (cylinder head)",
+      "aliases": [
+        {
+          "part": "reed valve",
+          "location": "cylinder head"
+        }
+      ],
+      "part_classes": [
+        "REED"
+      ],
+      "support": 1.0,
+      "n_cases": 1,
+      "support_by_type": {
+        "CX-300": 1.0
+      },
+      "parts": {
+        "REED-CX": 1
+      },
+      "failure_modes": {
+        "mechanical_damage": 1
+      },
+      "repair_actions": {
+        "replace": 1
+      },
+      "case_ids": [
+        "C-49437"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "outcome_counts": {
+    "fixed": 11,
+    "non_technical": 1,
+    "replaced_without_diagnosis": 1,
+    "no_fault_found": 1
+  },
+  "excluded": [
+    {
+      "case_id": "C-49118",
+      "outcome": "non_technical",
+      "reasons": [
+        "not a technical case"
+      ]
+    },
+    {
+      "case_id": "C-49203",
+      "outcome": "replaced_without_diagnosis",
+      "reasons": [
+        "whole unit swapped without diagnosis: the failed component is unknown"
+      ]
+    },
+    {
+      "case_id": "C-49301",
+      "outcome": "no_fault_found",
+      "reasons": [
+        "no fault found: counts towards the family's no-fault-found rate, not a cause"
+      ]
+    }
+  ],
+  "review": []
+}
